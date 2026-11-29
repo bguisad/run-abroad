@@ -10,6 +10,8 @@
 const HARD = 'hard';
 /** 软性缺口：花时间或花钱可以补（语言、工作经验、资金、offer） */
 const SOFT = 'soft';
+/** 核对提示：需要用户自己确认，但**不参与** eligible/close/stretch/blocked 的判定 */
+const INFO = 'info';
 
 /**
  * 软缺口的粗略准备成本，只用于排序和展示，**不参与** eligible / close / stretch / blocked 的判定。
@@ -296,18 +298,24 @@ function checkPathway(profile, p) {
     }
   }
 
+  // 少数路径存在 req 表达不了的条件分支（例如 SMC 积分制：境外本科只有 4 分、
+  // 需补 1.5 年本地经验；但凭博士/职业注册/收入拿满 6 分的人无需工作经验）。
+  // 数据层可用 advisory 给出「请自行核对」的提示，不计入缺口、不影响分档。
+  const advisories = (p.advisory || []).map((text) => ({ kind: INFO, field: 'advisory', text }));
+
   const hardGaps = gaps.filter((g) => g.kind === HARD);
   const softGaps = gaps.filter((g) => g.kind === SOFT);
   for (const g of softGaps) g.effort = effortOf(g, profile, p);
 
+  const scorableCount = hardGaps.length + softGaps.length;
   let status;
-  if (gaps.length === 0) status = 'eligible';
+  if (scorableCount === 0) status = 'eligible';
   else if (hardGaps.length > 0) status = 'blocked';
   else if (softGaps.length <= 2) status = 'close';
   else status = 'stretch';
 
   return {
-    pathway: p, status, hardGaps, softGaps, skillMatch,
+    pathway: p, status, hardGaps, softGaps, advisories, skillMatch,
     effort: summarizeEffort(softGaps),
     score: scoreOf(profile, p, status, softGaps, skillMatch),
   };

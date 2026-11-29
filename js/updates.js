@@ -45,6 +45,34 @@ const UPDATES = [
     ],
   },
   {
+    date: '2026-11-29',
+    title: '按 PR #18 review 修正 SMC 卡片的四处表述',
+    author: 'dainiubi438-debug',
+    tags: ['数据修正', '匹配逻辑', '新西兰'],
+    problem:
+      'PR #18 的审查实测发现四处会误导申请人的问题：' +
+      '① 26 岁境外本科、零经验的申请人在 `nz-smc` 被判 `eligible`，但境外本科只有 4 分，还差 2 分；' +
+      '② Amber List 卡片写成「5 年里含 2 年本地」，而官方要求 5 年**全部**在新西兰取得；' +
+      '③ 材料清单漏了「以新西兰硕士申报 5 分无需提供本科证明」的例外；' +
+      '④ `nz-smc-trades` 的 `type` 是 `vocational`，前端显示「职业教育 / 学徒」，' +
+      '但 README 把它列在「技术移民」下，分类与计数对不上。',
+    change: [
+      '新增 `advisory` 字段与配套的 `INFO` 提示通道：结果卡片会显示「请自行核对」，但**不参与** eligible/close/stretch/blocked 判定。这样 4 分申请人能看到需补 2 分（官方表：1.5 年本地经验补 2 分），拿满 6 分的人也不会被误判成缺工作经验。',
+      'Amber List 表述更正：3 年相关经验 + 2 年技术工作经验**全部须在新西兰取得**，后 2 年 ≥1.2× 工资门槛；明确「3 年海外 + 2 年本地不够」。卡片摘要、步骤、坑、更新记录同步。',
+      '补上新西兰硕士申报 5 分的例外：该情形无需提供本科学位证明；只有申报 6 分（30 周全日制 + 有学士）才必须提供。',
+      '`nz-smc-trades.type` 从 `vocational` 改为 `skilled`，与 README 的「技术移民」分类一致，`skilled` 实际条数回到 8。',
+    ],
+    note:
+      '审查者还指出 `req` 是 AND 关系、无法表达「拿满 6 分则无需工作经验」。' +
+      '这次没有硬套成 `workExp: 1.5`（那会误伤拿满 6 分的人），而是新增一条不参与判定的提示通道。' +
+      '`engine.js` 的改动对没有 `advisory` 字段的路径零影响；`app.js` 只在结果里多渲染一个提示块。',
+    links: [
+      { t: 'PR #18 审查评论', u: 'https://github.com/RadishXN/run-abroad/pull/18#issuecomment-7064193862' },
+      { t: 'SMC 积分表（INZ 官方）', u: 'https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/' },
+      { t: 'Red / Amber 职业清单（INZ 官方）', u: 'https://www.immigration.govt.nz/live/resident-visas-to-live-in-new-zealand/skilled-residence-pathways-in-new-zealand/skilled-migrant-category-pathway-to-residence/red-and-amber-list-occupations/' },
+    ],
+  },
+  {
     date: '2026-08-18',
     title: '把「有存款」和「有收入」分开',
     author: 'RagnTec',

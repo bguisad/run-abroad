@@ -634,6 +634,12 @@ function card(r, i = 0) {
             ? `<p class="effort">${effortLine(r.effort)}</p>` : ''}
         </div>` : '<div class="gaps none">✓ 所列门槛均已满足</div>'}
 
+      ${r.advisories?.length ? `
+        <div class="gaps">
+          <b>请自行核对（不计入上面的匹配结果）：</b>
+          <ul>${r.advisories.map((g) => `<li>${fmt(g.text)}</li>`).join('')}</ul>
+        </div>` : ''}
+
       <div class="card-links">
         <a class="official" href="${fmt(detailHref(p.id))}">查看详细条件与流程 →</a>
         <a class="official secondary" href="${p.official}" target="_blank" rel="noopener noreferrer">官网</a>
