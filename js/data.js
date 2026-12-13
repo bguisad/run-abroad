@@ -254,7 +254,7 @@ const PATHWAYS = [
     cost: '签证费约 NZ$470 + 机票 + 押金资金证明',
     difficulty: 3,
     notes: '门槛最低的一条「先出去」路线。要求雅思 5.5（或同等），需体检。名额是最大瓶颈，通常提前几个月蹲开放时间。',
-    official: 'https://www.immigration.govt.nz/new-zealand-visas/visas/visa/china-special-work-visa',
+    official: 'https://www.immigration.govt.nz/visas/china-working-holiday-visa/',
   },
   {
     id: 'au-whv462',
@@ -262,13 +262,18 @@ const PATHWAYS = [
     name: '打工度假签证 (462)', nameEn: 'Work and Holiday visa (subclass 462)',
     type: 'workholiday',
     duration: '12 个月，满足偏远地区工作可续签',
-    pr: '不直接通往永居，但可转雇主担保 / 学签',
+    pr: '不直接通往永居；可转雇主担保，但自 2026-10-02 起不能在澳洲境内转 500 学生签（须离境申请）',
     req: { age: [18, 30], minDeg: DEG.college, minEng: ENG.ielts55, fundsUSD: 3500 },
     quota: '中国大陆每年 5000 个名额',
     cost: '签证费约 AUD$680 + 机票 + 资金证明约 AUD$5,000',
     difficulty: 3,
-    notes: '中国大陆护照走的是 462 类别（不是 417）。需要大专以上学历或本科在读满 2 年、英语能力证明、中文水平证明。农场 / 服务业工作机会多。',
+    notes: '中国大陆护照走的是 462 类别（不是 417）。需要大专以上学历或本科在读满 2 年、英语能力证明、中文水平证明。农场 / 服务业工作机会多。**政策更新（2026-10-02 起）**：持 462 签证**不能在澳大利亚境内递交 500 学生签证**申请，若计划转留学须离境申请并等待批签。',
     official: 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-462',
+    detail: {
+      links: [
+        { t: '2026-10-02 学生签诚信改革公告（澳洲内政部）', u: 'https://minister.homeaffairs.gov.au/JulianHill/Pages/student-visa-integrity-reforms-take-effect-today.aspx' },
+      ],
+    },
   },
   {
     id: 'sg-whp',
@@ -1045,7 +1050,7 @@ const PATHWAYS = [
     cost: '约 NZ$700',
     difficulty: 2,
     notes: '在新西兰本地读完符合条件的学历后可申请，开放式工签不绑雇主。时长按学历层次算，本科及以上通常给 3 年。它是新西兰技术移民 SMC 的实际入口——三条 SMC 路径都硬性要求认证雇主的工作或 offer，而 PSW 正好给你找到那份工作、并开始累计新西兰技术工作经验的时间窗口（2026-08-24 新增的两条路径分别要 2 年 / 1.5 年本地经验）。注意学历必须达到规定层级，低层次课程不再符合资格。',
-    official: 'https://www.immigration.govt.nz/new-zealand-visas/visas/visa/post-study-work-visa',
+    official: 'https://www.immigration.govt.nz/visas/post-study-work-visa/',
   },
   {
     id: 'ie-graduate',

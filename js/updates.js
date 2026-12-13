@@ -9,9 +9,28 @@
 const CONTRIBUTORS = {
   RagnTec: 'https://github.com/RagnTec',
   RadishXN: 'https://github.com/RadishXN',
+  'dainiubi438-debug': 'https://github.com/dainiubi438-debug',
+  CircleZhao: 'https://github.com/CircleZhao',
 };
 
 const UPDATES = [
+  {
+    date: '2026-12-13',
+    title: '更新澳大利亚 462 打工度假签境内转 500 学生签限制',
+    author: 'CircleZhao',
+    tags: ['数据修正', '澳大利亚'],
+    problem:
+      '自 2026 年 10 月 2 日起，澳大利亚实施学生签诚信改革，持 462 打工度假签（及 417、482、485 等临时签证）' +
+      '已不能在澳洲境内递交 500 学生签证申请。原先 `au-whv462` 仍写着「可转雇主担保 / 学签」，容易误导申请人按旧攻略规划境内转学签。',
+    change: [
+      '更新主站 `au-whv462` 的永居路径说明与实操备注，明确 2026-10-02 起持 462 不能在澳洲境内申请 500 学生签（须离境申请），并附上澳洲内政部官方公告链接。',
+      '同步更新大学生专题 `au-whv-462` 的后续路径、常见问答与避坑提醒。',
+    ],
+    links: [
+      { t: 'Issue #17', u: 'https://github.com/RadishXN/run-abroad/issues/17' },
+      { t: '澳洲内政部学生签诚信改革公告', u: 'https://minister.homeaffairs.gov.au/JulianHill/Pages/student-visa-integrity-reforms-take-effect-today.aspx' },
+    ],
+  },
   {
     date: '2026-11-09',
     title: '把新西兰技术移民 (SMC) 拆成三条路径',
