@@ -34,7 +34,8 @@ function specialRequirements(p) {
 }
 
 function checklist(items, pathId) {
-  const saved = JSON.parse(sessionStorage.getItem(`student-docs:${pathId}`) || '{}');
+  let saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(`student-docs:${pathId}`) || '{}'); } catch {}
   return `<div class="student-progress" data-progress="${sEsc(pathId)}">
     <div class="student-progress-head"><strong>材料准备进度</strong><span><b data-progress-count>0</b> / ${items.length} 已完成 · <b data-progress-percent>0%</b></span></div>
     <div class="student-progress-track"><span data-progress-bar></span></div>
@@ -62,7 +63,9 @@ function wireChecklist(pathId) {
     root.querySelector('[data-progress-count]').textContent = done;
     root.querySelector('[data-progress-percent]').textContent = `${pct}%`;
     root.querySelector('[data-progress-bar]').style.width = `${pct}%`;
-    sessionStorage.setItem(`student-docs:${pathId}`, JSON.stringify(Object.fromEntries(checks.map(x => [x.dataset.docCheck, x.checked]))));
+    try {
+      sessionStorage.setItem(`student-docs:${pathId}`, JSON.stringify(Object.fromEntries(checks.map(x => [x.dataset.docCheck, x.checked]))));
+    } catch {}
   };
   checks.forEach(x => x.addEventListener('change', update));
   update();

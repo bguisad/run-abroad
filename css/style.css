@@ -718,6 +718,8 @@ button { font: inherit; cursor: pointer; transition: all .16s; }
 .gaps li.hard { color: var(--muted); }
 .gaps li.hard::before { content: '✕'; color: var(--far); }
 .gaps li.soft::before { content: '△'; color: var(--near); }
+.gaps li.info::before { content: 'ⓘ'; color: var(--accent); }
+.gaps.advisory { margin-top: var(--s3); border-left: 2px solid var(--accent); }
 .gaps .effort {
   margin: var(--s2) 0 0;
   font-size: 13px;

@@ -76,6 +76,11 @@ function renderMyths() {
   document.querySelector('#myths').innerHTML = myths.map((m) => `<li>${bold(m)}</li>`).join('');
 }
 
+const depositCount = NOMADS.filter((p) => !p.req?.income && p.req?.fundsUSD).length;
 document.querySelector('#nomadCount').textContent = NOMADS.length;
+const tableCountEl = document.querySelector('#nomadTableCount');
+if (tableCountEl) tableCountEl.textContent = NOMADS.length;
+const depositCountEl = document.querySelector('#nomadDepositCount');
+if (depositCountEl) depositCountEl.textContent = depositCount;
 renderTable();
 renderMyths();

@@ -34,7 +34,11 @@ function readStudentProfile() {
 }
 
 function completeStudentProfile(p) {
-  return STUDENT_QUESTIONS.every((q) => q.type === 'checkbox' || (p[q.id] !== null && p[q.id] !== undefined && p[q.id] !== 0));
+  return STUDENT_QUESTIONS.every((q) => {
+    if (q.type === 'checkbox') return true;
+    if (q.type === 'number') return Number.isFinite(p[q.id]) && p[q.id] >= 15 && p[q.id] <= 80;
+    return p[q.id] !== null && p[q.id] !== undefined && p[q.id] !== '';
+  });
 }
 
 function evalStudentBranch(branch, p) {
@@ -112,9 +116,23 @@ function renderStudentResults() {
     <div class="student-results-list">${rs.map(studentCard).join('')}</div>`;
 
   student$('#studentCopy').addEventListener('click', async () => {
-    await navigator.clipboard.writeText(location.href);
-    student$('#studentCopy').textContent = '已复制';
-    setTimeout(() => { student$('#studentCopy').textContent = '复制结果链接'; }, 1400);
+    const btn = student$('#studentCopy');
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(location.href);
+      ok = true;
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = location.href;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand('copy'); } catch {}
+      ta.remove();
+    }
+    btn.textContent = ok ? '已复制' : '复制失败，请手动复制地址栏';
+    setTimeout(() => { btn.textContent = '复制结果链接'; }, 1400);
   });
 }
 

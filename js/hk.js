@@ -83,17 +83,23 @@ function evalScheme(s, a) {
       }
 
       if (status !== 'blocked') {
-        if (s.id === 'ttps-b') {
+        if (a.gradYears === 'studying') {
+          status = 'close';
+          gaps.push('高才通 B / C 类要求**已取得**合资格大学本科学位，在读期间暂不可申请，毕业后即可递交。');
+        } else if (s.id === 'ttps-b') {
           if (a.workExp === 'over3') {
             notes.push('B 类有**顶尖人才路径**：' + s.topTier + '。C 类没有这条路。');
           } else if (a.workExp) {
             status = 'blocked';
-            gaps.push('B 类要求过去 5 年内累计满 3 年工作经验，你目前不足——但这正是 C 类的适用场景。');
+            gaps.push('B 类要求过去 5 年内累计满 3 年工作经验，你目前不足——若毕业在 5 年内，可走 C 类。');
           }
         } else if (s.id === 'ttps-c') {
           if (a.workExp === 'over3') {
             status = 'na';
             notes.push('你已满足 B 类条件。B 类**不占 C 类的配额**，也有顶尖人才路径，没有理由走 C 类。');
+          } else if (a.gradYears === 'over5') {
+            status = 'blocked';
+            gaps.push('C 类要求**毕业 5 年内**且工作经验不足 3 年，你已超过 5 年毕业窗口期（累计满 3 年经验后可改走 B 类）。');
           } else if (a.workExp) {
             notes.push('⚠️ C 类设**年度配额、先到先得**，额满后即使完全符合条件也不会获批。配额通常在年初释放，越早递交越稳。');
           }
@@ -199,7 +205,7 @@ function card(r) {
         ${Object.entries(s.facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
       </dl>
 
-      ${r.gaps.length ? `<div class="gaps"><b>差在哪里</b><ul>${r.gaps.map((g) => `<li class="soft">${bold(g)}</li>`).join('')}</ul></div>` : ''}
+      ${r.gaps.length ? `<div class="gaps"><b>差在哪里</b><ul>${r.gaps.map((g) => `<li class="soft"><span>${bold(g)}</span></li>`).join('')}</ul></div>` : ''}
       ${r.notes.length ? `<ul class="d-list hk-notes">${r.notes.map((n) => `<li>${bold(n)}</li>`).join('')}</ul>` : ''}
 
       <a class="official" href="${esc(s.official)}" target="_blank" rel="noopener noreferrer">官方页面 →</a>

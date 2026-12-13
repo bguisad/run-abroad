@@ -193,7 +193,10 @@ function enhanceSelect(sel) {
     if (openSel === wrap) openSel = null;
   };
   const open = () => {
-    if (openSel && openSel !== wrap) openSel.querySelector('.sel-list').hidden = true;
+    if (openSel && openSel !== wrap) {
+      openSel.querySelector('.sel-list').hidden = true;
+      openSel.querySelector('.sel-btn').setAttribute('aria-expanded', 'false');
+    }
     openSel = wrap;
     list.hidden = false;
     btn.setAttribute('aria-expanded', 'true');
@@ -235,7 +238,7 @@ function enhanceSelect(sel) {
     else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
     else if (e.key === 'Home') { e.preventDefault(); setActive(0); }
     else if (e.key === 'End') { e.preventDefault(); setActive(opts().length - 1); }
-    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(opts()[active]); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (opts()[active]) pick(opts()[active]); }
     else if (e.key === 'Tab') close();
   });
 
@@ -364,8 +367,8 @@ function readProfile() {
     age: Math.max(15, Math.min(80, parseInt($('#age').value, 10) || 25)),
     degree: +$('#degree').value,
     uniRank: +$('#uniRank').value,
-    // 最高学历就是本科（或更低）时，本科院校即上面填的院校
-    ugRank: $('#ugRank').disabled ? +$('#uniRank').value : +$('#ugRank').value,
+    // 最高学历就是本科（或更低）时，或旧分享链接未携带 ug 参数时，回退到最高学历院校档位
+    ugRank: $('#ugRank').disabled || $('#ugRank').value === '' ? +$('#uniRank').value : +$('#ugRank').value,
     studyLoc: $('#studyLoc').value,
     yearsSinceGrad: grad === 'na' ? null : +grad,
     english: +$('#english').value,
@@ -629,15 +632,15 @@ function card(r, i = 0) {
       ${gaps.length ? `
         <div class="gaps">
           <b>你还差：</b>
-          <ul>${gaps.map((g) => `<li class="${g.kind}">${fmt(g.text)}</li>`).join('')}</ul>
+          <ul>${gaps.map((g) => `<li class="${g.kind}"><span>${fmt(g.text)}</span></li>`).join('')}</ul>
           ${r.effort && ['close', 'stretch'].includes(r.status)
             ? `<p class="effort">${effortLine(r.effort)}</p>` : ''}
         </div>` : '<div class="gaps none">✓ 所列门槛均已满足</div>'}
 
       ${r.advisories?.length ? `
-        <div class="gaps">
+        <div class="gaps advisory">
           <b>请自行核对（不计入上面的匹配结果）：</b>
-          <ul>${r.advisories.map((g) => `<li>${fmt(g.text)}</li>`).join('')}</ul>
+          <ul>${r.advisories.map((g) => `<li class="info"><span>${fmt(g.text)}</span></li>`).join('')}</ul>
         </div>` : ''}
 
       <div class="card-links">
@@ -670,7 +673,7 @@ function syncUrl(p) {
 
 function loadFromUrl() {
   const q = new URLSearchParams(location.search);
-  if (!q.has('a')) return false;
+  if (!q.toString()) return false;
   const set = (id, key) => { if (q.has(key)) $('#' + id).value = q.get(key); };
   set('age', 'a'); set('degree', 'd'); set('uniRank', 'u'); set('studyLoc', 'l'); set('gradYears', 'g');
   set('english', 'e'); set('french', 'fr'); set('workExp', 'w'); set('funds', 'f');
@@ -679,10 +682,11 @@ function loadFromUrl() {
   updateIncomeFields();
   updateDegreeFields();
   set('ugRank', 'ug');
-  $('#hasOffer').checked = q.get('o') === '1';
-  $('#onlyDeveloped').checked = q.get('dev') === '1';
+  if (q.has('o')) $('#hasOffer').checked = q.get('o') === '1';
+  if (q.has('dev')) $('#onlyDeveloped').checked = q.get('dev') === '1';
   const check = (group, csv) => {
-    const want = new Set((csv || '').split('.').filter(Boolean));
+    if (csv == null) return;
+    const want = new Set(csv.split('.').filter(Boolean));
     $$(`[data-group="${group}"]`).forEach((el) => { el.checked = want.has(el.value); });
   };
   check('skill', q.get('s'));
@@ -693,7 +697,8 @@ function loadFromUrl() {
   buildCountries((q.get('ct') || '').split('.').filter(Boolean));
   check('exclude', q.get('ex'));
   $$('select').forEach(syncSelectUI);   // 回填后让自绘按钮显示正确的选项
-  return true;
+  // 只有带完整条件（含年龄）的分享链接才自动出结果；像 ?t=remote 这类专题入口只预填表单
+  return q.has('a');
 }
 
 /* ── 启动 ───────────────────────────────── */
@@ -726,9 +731,22 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   $('#copyLink').addEventListener('click', async () => {
-    await navigator.clipboard.writeText(location.href);
     const btn = $('#copyLink');
-    btn.textContent = '已复制';
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(location.href);
+      ok = true;
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = location.href;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand('copy'); } catch {}
+      ta.remove();
+    }
+    btn.textContent = ok ? '已复制' : '复制失败，请手动复制地址栏';
     setTimeout(() => { btn.textContent = '复制结果链接'; }, 1500);
   });
 

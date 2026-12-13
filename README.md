@@ -11,7 +11,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-purple)](CONTRIBUTING.md)
-![数据更新](https://img.shields.io/badge/数据更新-2026--10-57606a)
+![数据更新](https://img.shields.io/badge/数据更新-2026--12-57606a)
 
 [![点击这里开始](https://img.shields.io/badge/%F0%9F%91%89%20%E7%82%B9%E5%87%BB%E8%BF%99%E9%87%8C%E5%BC%80%E5%A7%8B-radishxn.github.io%2Frun--abroad-2c4a72?style=for-the-badge)](https://radishxn.github.io/run-abroad/)
 
@@ -45,7 +45,7 @@
 
 工作签、欧盟蓝卡、技术移民：工作 → 居留 → 永居
 
-<sub>63 条路径 · 德国蓝卡 · 加拿大 EE · 荷兰高技移民</sub>
+<sub>65 条路径 · 德国蓝卡 · 加拿大 EE · 荷兰高技移民</sub>
 
 </td>
 <td width="33%" valign="top" align="center">

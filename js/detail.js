@@ -19,6 +19,7 @@ function incomeRequirement(income) {
   }[income.mode] || '持续收入';
   const parts = [mode, `约 $${income.minMonthlyUSD.toLocaleString()}/月以上`];
   if (income.foreignSource) parts.push('主要收入需来自目标国家 / 地区以外');
+  if (income.sourceIn) parts.push(income.sourceHint || '主要收入来源地须在认可国家 / 地区名单内');
   return parts.join('；');
 }
 
@@ -28,10 +29,10 @@ function requirements(p) {
   const rows = [];
   if (r.age) rows.push(['年龄', `${r.age[0]} – ${r.age[1] === 99 ? '不限' : r.age[1]} 岁`]);
   if (r.minDeg != null) {
-    const label = r.allowCurrentStudent
-      ? `${DEG_LABEL[r.minDeg]}及以上，或当前本科在读`
-      : `${DEG_LABEL[r.minDeg]}及以上`;
-    rows.push(['学历', label]);
+    const parts = [`${DEG_LABEL[r.minDeg]}及以上`];
+    if (r.allowCurrentStudent) parts.push('当前本科在读也可');
+    if (r.degOrWorkExp != null) parts.push(`或 ${r.degOrWorkExp} 年以上相关工作经验代替`);
+    rows.push(['学历', parts.join('；')]);
   }
   if (r.uniRank != null) rows.push(['院校', `世界排名前 ${r.uniRank}`]);
   if (r.ugRank != null) rows.push(['本科院校', `世界排名前 ${r.ugRank}（QS${r.ugRank}），只看本科，硕博院校不算`]);
@@ -113,6 +114,7 @@ function render(p) {
       </table>
     </section>
 
+    ${bullets('请自行核对', p.advisory, 'd-warn')}
     ${list('申请步骤', d.steps)}
     ${bullets('需要准备的材料', d.docs)}
     ${bullets('容易踩的坑', d.pitfalls, 'd-warn')}
